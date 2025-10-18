@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wingo.AI Pro - Complete Version</title>
+    <style>
+        :root {
+            --bg: #071026;
+            --card: #0b2130;
+            --muted: #9fb7c0;
+            --accent: #4CAF50;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #FF5722;
+            --info: #2196F3;
+            --purple: #9C27B0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #071026 0%, #0a1a35 100%);
+            color: #e6f2f8;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #4CAF50, #2196F3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header .subtitle {
+            color: var(--muted);
+            font-size: 1.1em;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, rgba(11, 33, 48, 0.9) 0%, rgba(8, 22, 42, 0.9) 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-title {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            font-size: 1.2em;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+        
+        textarea, input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            color: #e6f2f8;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        textarea:focus, input:focus, select:focus {
+            outline: none;
+            border-color: var(--info);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn-primary {
+            background: var(--info);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: #333;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-purple {
+            background: var(--purple);
+            color: white;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .prediction-box {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(33, 150, 243, 0.1) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .prediction-text {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin: 15px 0;
+            color: #4CAF50;
+        }
+        
+        .prediction-details {
+            color: var(--muted);
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        
+        .signal-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .signal-strong {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+        
+        .signal-medium {
+            background: rgba(255, 193, 7, 0.2);
+            border: 1px solid var(--warning);
+            color: var(--warning);
+        }
+        
+        .signal-weak {
+            background: rgba(255, 87, 34, 0.2);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #2196F3);
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            margin: 5px 0;
+        }
+        
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.9em;
+        }
+        
+        .history-container {
+            max-height: 400px;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: background 0.3s ease;
+        }
+        
+        .history-item:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .token-big {
+            color: #2196F3;
+            font-weight: 600;
+        }
+        
+        .token-small {
+            color: #FF9800;
+            font-weight: 600;
+        }
+        
+        .token-green {
+            color: #4CAF50;
+        }
+        
+        .token-red {
+            color: #F44336;
+        }
+        
+        .token-violet {
+            color: #9C27B0;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+        
+        .alert-info {
+            background: rgba(33, 150, 243, 0.1);
+            border-left-color: var(--info);
+            color: #e6f2f8;
+        }
+        
+        .alert-success {
+            background: rgba(76, 175, 80, 0.1);
+            border-left-color: var(--success);
+            color: #e6f2f8;
+        }
+        
+        .alert-warning {
+            background: rgba(255, 193, 7, 0.1);
+            border-left-color: var(--warning);
+            color: #e6f2f8;
+        }
+        
+        .alert-danger {
+            background: rgba(255, 87, 34, 0.1);
+            border-left-color: var(--danger);
+            color: #e6f2f8;
+        }
+        
+        .threshold-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .help-text {
+            color: var(--muted);
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .badge-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .badge-warning {
+            background: var(--warning);
+            color: #333;
+        }
+        
+        .badge-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .floating-alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header fade-in">
+            <h1>🚀 Wingo.AI Pro</h1>
+            <p class="subtitle">Advanced BIG/SMALL + Color Prediction with AI Technology</p>
+        </div>
+
+        <div class="grid">
+            <!-- Left Column -->
+            <div class="card fade-in">
+                <h2 class="card-title">📊 Data Input</h2>
+                
+                <div class="form-group">
+                    <label>Paste Full History (Old → New):</label>
+                    <textarea id="historyInput" placeholder="Example: BIG:GREEN, SMALL:RED, BIG:VIOLET, SMALL:GREEN, ..."></textarea>
+                    <div class="help-text">Acceptable tokens: BIG, SMALL, GREEN, RED, VIOLET. Format: "BIG:GREEN" or "SMALL:RED"</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Last 4 Tokens (Auto Mode Context):</label>
+                    <input type="text" id="last4Box" placeholder="Example: BIG:GREEN, SMALL:RED, BIG:GREEN, BIG:VIOLET">
+                    <div class="help-text" id="last4Status">Auto mode requires exactly 4 valid tokens</div>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-success" id="buildBtn">
+                        🔨 Build Model
+                    </button>
+                    <button class="btn btn-primary" id="predictBtn">
+                        🔮 Predict Now
+                    </button>
+                    <button class="btn btn-warning" id="applyActualBtn">
+                        ✅ Apply Result
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="card fade-in">
+                <h2 class="card-title">⚙️ Settings & Controls</h2>
+                
+                <div class="form-group">
+                    <label>Model Settings:</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label>Max N-gram:</label>
+                            <select id="maxOrder">
+                                <option value="6">6 (Most Accurate)</option>
+                                <option value="5">5 (Balanced)</option>
+                                <option value="4" selected>4 (Default)</option>
+                                <option value="3">3 (Fast)</option>
+                                <option value="2">2 (Simple)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Learning Rate:</label>
+                            <select id="learningRate">
+                                <option value="0.05">0.05 (Slow)</option>
+                                <option value="0.1">0.1 (Balanced)</option>
+                                <option value="0.15" selected>0.15 (Fast)</option>
+                                <option value="0.2">0.2 (Aggressive)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Signal Thresholds (%):</label>
+                    <div class="threshold-controls">
+                        <div>
+                            <input type="number" id="thStrong" value="75" min="50" max="95">
+                            <div class="help-text">Strong Signal</div>
+                        </div>
+                        <div>
+                            <input type="number" id="thMed" value="60" min="40" max="80">
+                            <div class="help-text">Medium Signal</div>
+                        </div>
+                        <div>
+                            <input type="number" id="thWeak" value="40" min="30" max="70">
+                            <div class="help-text">Weak Signal</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Auto Mode:</label>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="startAuto">
+                            ▶️ Start Auto (60s)
+                        </button>
+                        <button class="btn btn-warning" id="stopAuto" disabled>
+                            ⏸️ Stop Auto
+                        </button>
+                    </div>
+                    <div class="help-text">Auto-predict every 60 seconds using Last-4 context</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Data Management:</label>
+                    <div class="btn-group">
+                        <button class="btn btn-purple" id="exportBtn">
+                            💾 Export Data
+                        </button>
+                        <button class="btn btn-warning" id="importBtn">
+                            📁 Import Data
+                        </button>
+                        <button class="btn btn-danger" id="clearBtn">
+                            🗑️ Clear Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prediction Display -->
+        <div class="card fade-in">
+            <h2 class="card-title">🎯 Live Prediction</h2>
+            
+            <div class="prediction-box">
+                <div class="prediction-text" id="predText">-</div>
+                <div class="prediction-details" id="predDetails">Confidence: - | Probability: -</div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="confidenceBar" style="width: 0%"></div>
+                </div>
+                
+                <div id="signalDiv">
+                    <div class="signal-box signal-weak">
+                        ℹ️ No prediction yet
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Model Weight (N-gram)</div>
+                    <div class="stat-value" id="w_ngram">0.60</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Model Weight (Short)</div>
+                    <div class="stat-value" id="w_short">0.25</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Model Weight (Global)</div>
+                    <div class="stat-value" id="w_global">0.15</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Accuracy</div>
+                    <div class="stat-value" id="statAcc">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Current Streak</div>
+                    <div class="stat-value" id="statStreak">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Rounds</div>
+                    <div class="stat-value" id="statRounds">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Display -->
+        <div class="card fade-in">
+            <h2 class="card-title">📈 Prediction History</h2>
+            
+            <div class="history-container" id="historyBox">
+                <div style="text-align: center; color: var(--muted); padding: 20px;">
+                    No history available. Build model and start predicting.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Wingo.AI Pro - Complete Version
+        // All features combined in one file
+
+        class WingoAIModel {
+            constructor() {
+                this.history = [];
+                this.maxOrder = 4;
+                this.learningRate = 0.15;
+                this.model = new Map();
+                this.global = {};
+                this.weights = { ngram: 0.6, short: 0.25, global: 0.15 };
+                this.stats = {
+                    totalPredictions: 0,
+                    correctPredictions: 0,
+                    currentStreak: 0,
+                    bestStreak: 0,
+                    lastPrediction: null,
+                    accuracyHistory: []
+                };
+            }
+
+            parseTokens(raw) {
+                if (!raw || typeof raw !== 'string') return [];
+                
+                return raw.split(/[\n,]+| +/)
+                    .map(s => s.trim())
+                    .filter(Boolean)
+                    .map(s => {
+                        const up = s.toUpperCase();
+                        const parts = up.split(':').map(x => x.trim());
+                        
+                        if (!['BIG', 'SMALL'].includes(parts[0])) {
+                            return null;
+                        }
+                        
+                        let color = 'NONE';
+                        if (parts[1] && ['GREEN', 'RED', 'VIOLET'].includes(parts[1])) {
+                            color = parts[1];
+                        }
+                        
+                        return `${parts[0]}|${color}`;
+                    })
+                    .filter(token => token !== null);
+            }
+
+            rebuild() {
+                this.model = new Map();
+                this.global = {};
+                
+                for (let i = 0; i < this.history.length; i++) {
+                    const tok = this.history[i];
+                    this.global[tok] = (this.global[tok] || 0) + 1;
+                    
+                    for (let order = 1; order <= this.maxOrder; order++) {
+                        const start = i - order;
+                        if (start < 0) break;
+                        
+                        const context = this.history.slice(start, i).join('||');
+                        if (!this.model.has(context)) {
+                            this.model.set(context, {});
+                        }
+                        
+                        const contextData = this.model.get(context);
+                        contextData[tok] = (contextData[tok] || 0) + 1;
+                    }
+                }
+            }
+
+            addToHistory(tokens) {
+                this.history.push(...tokens);
+                if (this.history.length > 10000) {
+                    this.history = this.history.slice(-7000);
+                }
+                this.rebuild();
+            }
+
+            getContextProbability(context) {
+                const contextKey = context.join('||');
+                const counts = this.model.get(contextKey) || {};
+                const allTokens = new Set([...Object.keys(this.global), ...Object.keys(counts)]);
+                const totalSeen = Object.keys(this.global).length || 1;
+                
+                const result = {};
+                let total = 0;
+                
+                allTokens.forEach(token => {
+                    const count = (counts[token] || 0) + (1 / totalSeen);
+                    result[token] = count;
+                    total += count;
+                });
+
+                Object.keys(result).forEach(token => {
+                    result[token] = result[token] / total;
+                });
+
+                return result;
+            }
+
+            getGlobalProbability() {
+                const tokens = Object.keys(this.global);
+                const total = tokens.reduce((sum, token) => sum + this.global[token], 0) + tokens.length;
+                
+                const probs = {};
+                tokens.forEach(token => {
+                    probs[token] = (this.global[token] + 1) / total;
+                });
+
+                if (!probs['BIG|NONE']) probs['BIG|NONE'] = 1 / total;
+                if (!probs['SMALL|NONE']) probs['SMALL|NONE'] = 1 / total;
+
+                return probs;
+            }
+
+            aggregateBaseProb(tokenProbMap) {
+                let pBIG = 0, pSMALL = 0;
+                Object.entries(tokenProbMap).forEach(([token, prob]) => {
+                    const base = token.split('|')[0];
+                    if (base === 'BIG') pBIG += prob;
+                    else if (base === 'SMALL') pSMALL += prob;
+                });
+                
+                const total = pBIG + pSMALL || 1;
+                return { BIG: pBIG / total, SMALL: pSMALL / total };
+            }
+
+            predict(lastTokens) {
+                if (!lastTokens || lastTokens.length === 0) {
+                    return this.getFallbackPrediction();
+                }
+
+                const probs = this.getEnhancedProbabilities(lastTokens);
+                const final = this.combineProbabilities(probs);
+                const prediction = this.makePrediction(final, probs.tokens_long);
+                
+                this.stats.totalPredictions++;
+                this.stats.lastPrediction = prediction;
+                
+                return prediction;
+            }
+
+            getEnhancedProbabilities(lastTokens) {
+                const maxOrder = Math.min(this.maxOrder, lastTokens.length);
+                
+                let p_long_tokens = null;
+                for (let order = maxOrder; order >= 1; order--) {
+                    const context = lastTokens.slice(-order);
+                    const tokenProbs = this.getContextProbability(context);
+                    if (Object.keys(tokenProbs).length > 0) {
+                        p_long_tokens = tokenProbs;
+                        break;
+                    }
+                }
+                
+                if (!p_long_tokens) {
+                    p_long_tokens = this.getGlobalProbability();
+                }
+
+                const shortProbs = [];
+                for (let order = 1; order < maxOrder; order++) {
+                    const context = lastTokens.slice(-order);
+                    if (context.length > 0) {
+                        shortProbs.push(this.aggregateBaseProb(this.getContextProbability(context)));
+                    }
+                }
+
+                const p_short_base = this.averageProbabilities(shortProbs) || 
+                                    this.aggregateBaseProb(this.getGlobalProbability());
+
+                const p_global_base = this.aggregateBaseProb(this.getGlobalProbability());
+
+                return {
+                    p_long: this.aggregateBaseProb(p_long_tokens),
+                    p_short: p_short_base,
+                    p_global: p_global_base,
+                    tokens_long: p_long_tokens
+                };
+            }
+
+            averageProbabilities(probList) {
+                if (!probList || probList.length === 0) return null;
+                
+                const result = { BIG: 0, SMALL: 0 };
+                probList.forEach(prob => {
+                    result.BIG += prob.BIG;
+                    result.SMALL += prob.SMALL;
+                });
+                
+                result.BIG /= probList.length;
+                result.SMALL /= probList.length;
+                
+                return result;
+            }
+
+            combineProbabilities(probs) {
+                const w = this.weights;
+                const finalBIG = w.ngram * probs.p_long.BIG + w.short * probs.p_short.BIG + w.global * probs.p_global.BIG;
+                const finalSMALL = w.ngram * probs.p_long.SMALL + w.short * probs.p_short.SMALL + w.global * probs.p_global.SMALL;
+                
+                const total = finalBIG + finalSMALL || 1;
+                return {
+                    BIG: finalBIG / total,
+                    SMALL: finalSMALL / total,
+                    confidence: Math.max(finalBIG, finalSMALL) / total
+                };
+            }
+
+            makePrediction(finalProb, tokenProbs) {
+                const predBase = finalProb.BIG >= finalProb.SMALL ? 'BIG' : 'SMALL';
+                const confidence = Math.round(finalProb.confidence * 100);
+                const predColor = this.predictColor(predBase, tokenProbs);
+                const predToken = `${predBase}|${predColor}`;
+
+                return {
+                    predBase,
+                    predColor,
+                    predToken,
+                    confidence,
+                    pBig: finalProb.BIG,
+                    pSmall: finalProb.SMALL,
+                    timestamp: new Date().toISOString()
+                };
+            }
+
+            predictColor(base, tokenProbs) {
+                const colorWeights = { 'GREEN': 0, 'RED': 0, 'VIOLET': 0, 'NONE': 0 };
+                
+                Object.entries(tokenProbs || this.getGlobalProbability()).forEach(([token, prob]) => {
+                    const [tokenBase, color] = token.split('|');
+                    if (tokenBase === base && colorWeights.hasOwnProperty(color)) {
+                        colorWeights[color] += prob;
+                    }
+                });
+
+                let bestColor = 'NONE';
+                let bestScore = -1;
+                
+                Object.entries(colorWeights).forEach(([color, score]) => {
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestColor = color;
+                    }
+                });
+
+                return bestColor === 'NONE' ? this.getGlobalColor(base) : bestColor;
+            }
+
+            getGlobalColor(base) {
+                const global = this.getGlobalProbability();
+                const colorWeights = { 'GREEN': 0, 'RED': 0, 'VIOLET': 0 };
+                
+                Object.entries(global).forEach(([token, prob]) => {
+                    const [tokenBase, color] = token.split('|');
+                    if (tokenBase === base && colorWeights.hasOwnProperty(color)) {
+                        colorWeights[color] += prob;
+                    }
+                });
+
+                return Object.entries(colorWeights).sort((a, b) => b[1] - a[1])[0][0] || 'GREEN';
+            }
+
+            getFallbackPrediction() {
+                return {
+                    predBase: 'BIG',
+                    predColor: 'GREEN',
+                    predToken: 'BIG|GREEN',
+                    confidence: 50,
+                    pBig: 0.5,
+                    pSmall: 0.5,
+                    timestamp: new Date().toISOString(),
+                    isFallback: true
+                };
+            }
+
+            applyActual(lastTokens, actualToken) {
+                const prediction = this.predict(lastTokens);
+                const actualBase = actualToken.split('|')[0];
+                const wasCorrect = (actualBase === prediction.predBase);
+
+                if (wasCorrect) {
+                    this.stats.correctPredictions++;
+                    this.stats.currentStreak++;
+                    this.stats.bestStreak = Math.max(this.stats.bestStreak, this.stats.currentStreak);
+                } else {
+                    this.stats.currentStreak = 0;
+                }
+
+                this.learnFromResult(lastTokens, actualToken, prediction, wasCorrect);
+                this.addToHistory([actualToken]);
+                
+                return {
+                    wasCorrect,
+                    prediction,
+                    actual: actualToken,
+                    streak: this.stats.currentStreak,
+                    accuracy: this.getAccuracy()
+                };
+            }
+
+            learnFromResult(lastTokens, actualToken, prediction, wasCorrect) {
+                const probs = this.getEnhancedProbabilities(lastTokens);
+                const actualBase = actualToken.split('|')[0];
+
+                const contrib = {
+                    ngram: probs.p_long[actualBase] || 0,
+                    short: probs.p_short[actualBase] || 0,
+                    global: probs.p_global[actualBase] || 0
+                };
+
+                const totalContrib = contrib.ngram + contrib.short + contrib.global || 1;
+                contrib.ngram /= totalContrib;
+                contrib.short /= totalContrib;
+                contrib.global /= totalContrib;
+
+                const sign = wasCorrect ? 1 : -1;
+                const lr = this.learningRate;
+
+                this.weights.ngram = Math.max(0.05, Math.min(0.8, 
+                    this.weights.ngram + lr * (contrib.ngram - this.weights.ngram) * sign
+                ));
+                this.weights.short = Math.max(0.05, Math.min(0.8,
+                    this.weights.short + lr * (contrib.short - this.weights.short) * sign
+                ));
+                this.weights.global = Math.max(0.05, Math.min(0.8,
+                    this.weights.global + lr * (contrib.global - this.weights.global) * sign
+                ));
+
+                this.normalizeWeights();
+            }
+
+            normalizeWeights() {
+                const total = this.weights.ngram + this.weights.short + this.weights.global;
+                this.weights.ngram /= total;
+                this.weights.short /= total;
+                this.weights.global /= total;
+            }
+
+            getAccuracy() {
+                return this.stats.totalPredictions > 0 
+                    ? Math.round((this.stats.correctPredictions / this.stats.totalPredictions) * 1000) / 10
+                    : 0;
+            }
+
+            exportData() {
+                return {
+                    history: this.history,
+                    maxOrder: this.maxOrder,
+                    learningRate: this.learningRate,
+                    weights: this.weights,
+                    stats: this.stats,
+                    version: 'wingo-ai-v2',
+                    exportDate: new Date().toISOString()
+                };
+            }
+
+            importData(data) {
+                if (!data.version || !data.history) {
+                    throw new Error('Invalid data format');
+                }
+
+                this.history = data.history || [];
+                this.maxOrder = data.maxOrder || 4;
+                this.learningRate = data.learningRate || 0.15;
+                this.weights = data.weights || { ngram: 0.6, short: 0.25, global: 0.15 };
+                this.stats = data.stats || {
+                    totalPredictions: 0,
+                    correctPredictions: 0,
+                    currentStreak: 0,
+                    bestStreak: 0,
+                    lastPrediction: null,
+                    accuracyHistory: []
+                };
+
+                this.rebuild();
+                return true;
+            }
+
+            clearData() {
+                this.history = [];
+                this.model = new Map();
+                this.global = {};
+                this.stats = {
+                    totalPredictions: 0,
+                    correctPredictions: 0,
+                    currentStreak: 0,
+                    bestStreak: 0,
+                    lastPrediction: null,
+                    accuracyHistory: []
+                };
+            }
+        }
+
+        // UI Manager
+        class UIManager {
+            constructor() {
+                this.model = new WingoAIModel();
+                this.autoTimer = null;
+                this.isAutoRunning = false;
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.loadFromStorage();
+                this.updateUI();
+            }
+
+            bindEvents() {
+                // Buttons
+                document.getElementById('buildBtn').addEventListener('click', () => this.buildModel());
+                document.getElementById('predictBtn').addEventListener('click', () => this.predictNow());
+                document.getElementById('applyActualBtn').addEventListener('click', () => this.applyActual());
+                document.getElementById('startAuto').addEventListener('click', () => this.startAutoMode());
+                document.getElementById('stopAuto').addEventListener('click', () => this.stopAutoMode());
+                document.getElementById('exportBtn').addEventListener('click', () => this.exportData());
+                document.getElementById('importBtn').addEventListener('click', () => this.importData());
+                document.getElementById('clearBtn').addEventListener('click', () => this.clearData());
+
+                // Settings
+                document.getElementById('maxOrder').addEventListener('change', (e) => {
+                    this.model.maxOrder = parseInt(e.target.value);
+                    this.saveToStorage();
+                });
+
+                document.getElementById('learningRate').addEventListener('change', (e) => {
+                    this.model.learningRate = parseFloat(e.target.value);
+                    this.saveToStorage();
+                });
+
+                // Real-time validation
+                document.getElementById('last4Box').addEventListener('input', () => this.validateLast4Box());
+            }
+
+            buildModel() {
+                try {
+                    const rawHistory = document.getElementById('historyInput').value;
+                    const tokens = this.model.parseTokens(rawHistory);
+                    
+                    if (tokens.length === 0) {
+                        this.showAlert('No valid tokens found in history', 'warning');
+                        return;
+                    }
+
+                    this.model.history = tokens;
+                    this.model.rebuild();
+                    
+                    this.showAlert(`Model built successfully with ${tokens.length} tokens!`, 'success');
+                    this.saveToStorage();
+                    this.updateUI();
+                    
+                } catch (error) {
+                    this.showAlert(`Error building model: ${error.message}`, 'danger');
+                }
+            }
+
+            predictNow() {
+                try {
+                    const lastTokens = this.getLastTokens();
+                    const prediction = this.model.predict(lastTokens);
+                    this.displayPrediction(prediction);
+                    this.saveToStorage();
+                } catch (error) {
+                    this.showAlert(`Prediction error: ${error.message}`, 'danger');
+                }
+            }
+
+            applyActual() {
+                try {
+                    const actual = prompt('Enter actual result (e.g., BIG:GREEN or SMALL:RED):');
+                    if (!actual) return;
+
+                    const tokens = this.model.parseTokens(actual);
+                    if (tokens.length !== 1) {
+                        this.showAlert('Please enter exactly one valid result', 'warning');
+                        return;
+                    }
+
+                    const lastTokens = this.getLastTokens();
+                    const result = this.model.applyActual(lastTokens, tokens[0]);
+                    
+                    let message = `Prediction: ${result.prediction.predBase} | Actual: ${result.actual.split('|')[0]} | `;
+                    message += result.wasCorrect ? '✅ Correct!' : '❌ Incorrect';
+                    message += ` | Streak: ${result.streak} | Accuracy: ${result.accuracy}%`;
+                    
+                    this.showAlert(message, result.wasCorrect ? 'success' : 'danger');
+                    this.updateUI();
+
+                } catch (error) {
+                    this.showAlert(`Error applying result: ${error.message}`, 'danger');
+                }
+            }
+
+            getLastTokens() {
+                const last4Raw = document.getElementById('last4Box').value;
+                let tokens = this.model.parseTokens(last4Raw);
+                
+                if (tokens.length !== 4) {
+                    tokens = this.model.history.slice(-this.model.maxOrder);
+                }
+                
+                return tokens;
+            }
+
+            validateLast4Box() {
+                const raw = document.getElementById('last4Box').value;
+                const tokens = this.model.parseTokens(raw);
+                const statusEl = document.getElementById('last4Status');
+                
+                if (tokens.length === 4) {
+                    statusEl.innerHTML = '✅ Ready for auto mode';
+                    statusEl.style.color = '#4CAF50';
+                } else {
+                    statusEl.innerHTML = `⚠️ ${tokens.length}/4 tokens - Auto mode will use model history`;
+                    statusEl.style.color = '#FFC107';
+                }
+            }
+
+            displayPrediction(prediction) {
+                const predText = document.getElementById('predText');
+                const predDetails = document.getElementById('predDetails');
+                const signalDiv = document.getElementById('signalDiv');
+                const confidenceBar = document.getElementById('confidenceBar');
+                
+                // Display prediction
+                const colorDisplay = prediction.predColor === 'NONE' ? '' : ` - ${prediction.predColor}`;
+                predText.textContent = `${prediction.predBase}${colorDisplay}`;
+                predText.className = `prediction-text token-${prediction.predBase.toLowerCase()}`;
+                
+                // Display details
+                predDetails.textContent = `Confidence: ${prediction.confidence}% | BIG: ${(prediction.pBig * 100).toFixed(1)}% | SMALL: ${(prediction.pSmall * 100).toFixed(1)}%`;
+                
+                // Update confidence bar
+                confidenceBar.style.width = `${prediction.confidence}%`;
+                confidenceBar.style.background = this.getConfidenceColor(prediction.confidence);
+                
+                // Display signal strength
+                const thresholds = this.getThresholds();
+                let signalClass = 'signal-weak';
+                let signalText = 'WEAK SIGNAL';
+                
+                if (prediction.confidence >= thresholds.strong) {
+                    signalClass = 'signal-strong';
+                    signalText = 'STRONG SIGNAL';
+                } else if (prediction.confidence >= thresholds.medium) {
+                    signalClass = 'signal-medium';
+                    signalText = 'MEDIUM SIGNAL';
+                }
+                
+                signalDiv.innerHTML = `
+                    <div class="signal-box ${signalClass}">
+                        ${this.getSignalIcon(prediction.confidence)} ${signalText} — ${prediction.predBase} (${prediction.confidence}%)
+                    </div>
+                `;
+            }
+
+            getConfidenceColor(confidence) {
+                const thresholds = this.getThresholds();
+                if (confidence >= thresholds.strong) return 'linear-gradient(90deg, #4CAF50, #45a049)';
+                if (confidence >= thresholds.medium) return 'linear-gradient(90deg, #FFC107, #FFA000)';
+                return 'linear-gradient(90deg, #FF5722, #F44336)';
+            }
+
+            getSignalIcon(confidence) {
+                const thresholds = this.getThresholds();
+                if (confidence >= thresholds.strong) return '🔔';
+                if (confidence >= thresholds.medium) return '⚠️';
+                return 'ℹ️';
+            }
+
+            getThresholds() {
+                return {
+                    strong: parseInt(document.getElementById('thStrong').value) || 75,
+                    medium: parseInt(document.getElementById('thMed').value) || 60,
+                    weak: parseInt(document.getElementById('thWeak').value) || 40
+                };
+            }
+
+            startAutoMode() {
+                if (this.isAutoRunning) {
+                    this.showAlert('Auto mode is already running', 'info');
+                    return;
+                }
+
+                this.isAutoRunning = true;
+                this.autoTimer = setInterval(() => {
+                    this.predictNow();
+                }, 60000);
+
+                document.getElementById('startAuto').disabled = true;
+                document.getElementById('stopAuto').disabled = false;
+                this.showAlert('Auto mode started - Predicting every 60 seconds', 'success');
+            }
+
+            stopAutoMode() {
+                if (this.autoTimer) {
+                    clearInterval(this.autoTimer);
+                    this.autoTimer = null;
+                }
+                
+                this.isAutoRunning = false;
+                document.getElementById('startAuto').disabled = false;
+                document.getElementById('stopAuto').disabled = true;
+                this.showAlert('Auto mode stopped', 'warning');
+            }
+
+            exportData() {
+                try {
+                    const data = this.model.exportData();
+                    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `wingo-ai-data-${new Date().toISOString().split('T')[0]}.json`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    this.showAlert('Data exported successfully', 'success');
+                } catch (error) {
+                    this.showAlert(`Export failed: ${error.message}`, 'danger');
+                }
+            }
+
+            importData() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        try {
+                            const data = JSON.parse(event.target.result);
+                            this.model.importData(data);
+                            this.saveToStorage();
+                            this.updateUI();
+                            this.showAlert('Data imported successfully', 'success');
+                        } catch (error) {
+                            this.showAlert(`Import failed: ${error.message}`, 'danger');
+                        }
+                    };
+                    reader.readAsText(file);
+                };
+                
+                input.click();
+            }
+
+            clearData() {
+                if (confirm('Are you sure you want to clear all data? This cannot be undone.')) {
+                    this.model.clearData();
+                    document.getElementById('historyInput').value = '';
+                    document.getElementById('last4Box').value = '';
+                    this.saveToStorage();
+                    this.updateUI();
+                    this.showAlert('All data cleared successfully', 'success');
+                }
+            }
+
+            showAlert(message, type) {
+                // Remove existing alerts
+                const existingAlerts = document.querySelectorAll('.floating-alert');
+                existingAlerts.forEach(alert => alert.remove());
+                
+                // Create new alert
+                const alert = document.createElement('div');
+                alert.className = `floating-alert alert alert-${type}`;
+                alert.textContent = message;
+                
+                document.body.appendChild(alert);
+                
+                // Auto remove after 5 seconds
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        alert.parentNode.removeChild(alert);
+                    }
+                }, 5000);
+            }
+
+            updateUI() {
+                this.updateHistoryDisplay();
+                this.updateStatsDisplay();
+                this.validateLast4Box();
+            }
+
+            updateHistoryDisplay() {
+                const historyBox = document.getElementById('historyBox');
+                historyBox.innerHTML = '';
+
+                if (this.model.history.length === 0) {
+                    historyBox.innerHTML = '<div style="text-align: center; color: var(--muted); padding: 20px;">No history available. Build model and start predicting.</div>';
+                    return;
+                }
+
+                // Show recent history (last 50 entries)
+                const recentHistory = this.model.history.slice(-50);
+                
+                recentHistory.reverse().forEach((token, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'history-item';
+                    
+                    const [base, color] = token.split('|');
+                    const displayToken = color === 'NONE' ? base : `${base}:${color}`;
+                    
+                    item.innerHTML = `
+                        <div>
+                            <span class="token-${base.toLowerCase()}">${displayToken}</span>
+                        </div>
+                        <div class="token-${color.toLowerCase()}">${recentHistory.length - index}</div>
+                    `;
+                    
+                    historyBox.appendChild(item);
+                });
+            }
+
+            updateStatsDisplay() {
+                document.getElementById('statRounds').textContent = this.model.history.length;
+                document.getElementById('w_ngram').textContent = this.model.weights.ngram.toFixed(3);
+                document.getElementById('w_short').textContent = this.model.weights.short.toFixed(3);
+                document.getElementById('w_global').textContent = this.model.weights.global.toFixed(3);
+                document.getElementById('statAcc').textContent = `${this.model.getAccuracy()}%`;
+                document.getElementById('statStreak').textContent = this.model.stats.currentStreak;
+            }
+
+            saveToStorage() {
+                try {
+                    const state = {
+                        model: this.model.exportData(),
+                        ui: {
+                            last4Box: document.getElementById('last4Box').value,
+                            historyInput: document.getElementById('historyInput').value,
+                            maxOrder: document.getElementById('maxOrder').value,
+                            learningRate: document.getElementById('learningRate').value,
+                            thStrong: document.getElementById('thStrong').value,
+                            thMed: document.getElementById('thMed').value,
+                            thWeak: document.getElementById('thWeak').value
+                        },
+                        timestamp: new Date().toISOString()
+                    };
+                    localStorage.setItem('wingo_ai_complete', JSON.stringify(state));
+                } catch (error) {
+                    console.error('Failed to save state:', error);
+                }
+            }
+
+            loadFromStorage() {
+                try {
+                    const saved = localStorage.getItem('wingo_ai_complete');
+                    if (saved) {
+                        const state = JSON.parse(saved);
+                        
+                        // Load model data
+                        if (state.model) {
+                            this.model.importData(state.model);
+                        }
+                        
+                        // Load UI state
+                        if (state.ui) {
+                            document.getElementById('last4Box').value = state.ui.last4Box || '';
+                            document.getElementById('historyInput').value = state.ui.historyInput || '';
+                            document.getElementById('maxOrder').value = state.ui.maxOrder || '4';
+                            document.getElementById('learningRate').value = state.ui.learningRate || '0.15';
+                            document.getElementById('thStrong').value = state.ui.thStrong || '75';
+                            document.getElementById('thMed').value = state.ui.thMed || '60';
+                            document.getElementById('thWeak').value = state.ui.thWeak || '40';
+                        }
+                        
+                        this.showAlert('Previous session restored', 'info');
+                    }
+                } catch (error) {
+                    console.error('Failed to load saved state:', error);
+                }
+            }
+        }
+
+        // Initialize the application when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            window.wingoApp = new UIManager();
+        });
+    </script>
+</body>
+</html>
